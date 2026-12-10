@@ -4,12 +4,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="{{ url_for('static', filename='images/health_focus_icon.jpg') }}">
     <title>Health Focus | Smart Health Recommendation</title>
     <link rel="stylesheet"
-          href="{{ url_for('static', filename='style.css') }}">
+          href="{{ url_for('static', filename='style.css', v=asset_version|default(1)) }}">
 </head>
 
 <body>
+{% from 'components/icons.html' import icon with context %}
 {% include 'components/navbar.html' %}
 {% set lang = session.get('language', 'vi') %}
 
@@ -26,13 +28,13 @@
 
         <div class="hero-content">
             <div class="hero-eyebrow">
-                ✦ HEALTH & WELLNESS PLATFORM
+                HEALTH & WELLNESS PLATFORM
             </div>
 
             <h1>HEALTH <span>FOCUS</span></h1>
 
             <div class="hero-divider">
-                <span></span> 🌿 <span></span>
+                <span></span> {{ icon('leaf') }} <span></span>
             </div>
 
             <h2>
@@ -62,19 +64,18 @@
             <div class="hero-buttons">
                 <a class="btn-primary"
                    href="{{ url_for('health_form') if current_user.is_authenticated else url_for('auth.login') }}">
-                    ▥
+                    {{ icon('activity') }}
                     {{ 'Bắt đầu phân tích' if lang == 'vi' else 'Start Analysis' }}
-                    →
                 </a>
 
                 {% if current_user.is_authenticated %}
                     <a class="btn-outline" href="{{ url_for('history') }}">
-                        ▤
+                        {{ icon('list') }}
                         {{ 'Xem lịch sử' if lang == 'vi' else 'View History' }}
                     </a>
                 {% else %}
                     <a class="btn-outline" href="{{ url_for('auth.register') }}">
-                        ▤
+                        {{ icon('user') }}
                         {{ 'Tạo tài khoản' if lang == 'vi' else 'Create Account' }}
                     </a>
                 {% endif %}
@@ -84,7 +85,7 @@
 
     <section class="feature-section">
         <div class="feature-card feature-blue">
-            <div class="feature-icon">🎯</div>
+            <div class="feature-icon">{{ icon('target') }}</div>
             <h3>{{ 'Phân tích mục tiêu' if lang == 'vi' else 'Goal Analysis' }}</h3>
             <p>
                 {{ 'Xác định mục tiêu phù hợp với thể trạng của bạn.'
@@ -94,7 +95,7 @@
         </div>
 
         <div class="feature-card feature-green">
-            <div class="feature-icon">🧍</div>
+            <div class="feature-icon">{{ icon('user') }}</div>
             <h3>{{ 'Đánh giá thể trạng' if lang == 'vi' else 'Health Assessment' }}</h3>
             <p>
                 {{ 'Phân tích các chỉ số sức khỏe bằng AI và hệ chuyên gia.'
@@ -104,7 +105,7 @@
         </div>
 
         <div class="feature-card feature-orange">
-            <div class="feature-icon">🥗</div>
+            <div class="feature-icon">{{ icon('utensils') }}</div>
             <h3>{{ 'Gợi ý dinh dưỡng' if lang == 'vi' else 'Nutrition Guidance' }}</h3>
             <p>
                 {{ 'Đề xuất món ăn phù hợp với mục tiêu và thể trạng.'
@@ -114,7 +115,7 @@
         </div>
 
         <div class="feature-card feature-purple">
-            <div class="feature-icon">🏋️</div>
+            <div class="feature-icon">{{ icon('dumbbell') }}</div>
             <h3>{{ 'Gợi ý bài tập' if lang == 'vi' else 'Exercise Suggestions' }}</h3>
             <p>
                 {{ 'Đưa ra bài tập theo cường độ và khả năng của bạn.'
@@ -126,7 +127,7 @@
 
     <section class="stats-section">
         <div class="stat-item">
-            <div class="stat-icon">👥</div>
+            <div class="stat-icon">{{ icon('users') }}</div>
             <div>
                 <strong>5</strong>
                 <h4>{{ 'Mục tiêu sức khỏe' if lang == 'vi' else 'Health Goals' }}</h4>
@@ -139,7 +140,7 @@
         </div>
 
         <div class="stat-item">
-            <div class="stat-icon">🛡️</div>
+            <div class="stat-icon">{{ icon('shield') }}</div>
             <div>
                 <strong>MLP</strong>
                 <h4>{{ 'Mô hình dự đoán' if lang == 'vi' else 'Prediction Model' }}</h4>
@@ -152,7 +153,7 @@
         </div>
 
         <div class="stat-item">
-            <div class="stat-icon">🏅</div>
+            <div class="stat-icon">{{ icon('award') }}</div>
             <div>
                 <strong>100%</strong>
                 <h4>{{ 'Cá nhân hóa' if lang == 'vi' else 'Personalized' }}</h4>
@@ -166,11 +167,6 @@
     </section>
 </main>
 
-<footer class="site-footer">
-    © Health Focus ·
-    {{ 'Chăm sóc sức khỏe hôm nay, cho một ngày mai tốt đẹp hơn.'
-       if lang == 'vi'
-       else 'Better health today, a brighter tomorrow.' }}
-</footer>
+{% include 'components/footer.html' %}
 </body>
 </html>

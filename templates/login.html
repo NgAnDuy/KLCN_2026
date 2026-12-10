@@ -4,10 +4,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="{{ url_for('static', filename='images/health_focus_icon.jpg') }}">
     <title>Health Focus | Login</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css', v=asset_version|default(1)) }}">
 </head>
 <body>
+{% from 'components/icons.html' import icon with context %}
 {% include 'components/navbar.html' %}
 
 <main class="auth-shell">
@@ -53,7 +55,7 @@
                    autocomplete="current-password" required>
 
             <button type="submit">
-                {{ 'Đăng nhập →' if language == 'vi' else 'Sign In →' }}
+                {{ 'Đăng nhập' if language == 'vi' else 'Sign in' }}
             </button>
         </form>
 
@@ -65,5 +67,6 @@
         </p>
     </section>
 </main>
+{% include 'components/footer.html' %}
 </body>
 </html>

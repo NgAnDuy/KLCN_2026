@@ -20,12 +20,14 @@
 
     <link
         rel="stylesheet"
-        href="{{ url_for('static', filename='style.css') }}"
+        href="{{ url_for('static', filename='style.css', v=asset_version|default(1)) }}"
     >
-    <link rel="stylesheet" href="{{ url_for('static', filename='weekly_plan.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='weekly_plan.css', v=asset_version|default(1)) }}">
+    <link rel="icon" href="{{ url_for('static', filename='images/health_focus_icon.jpg') }}">
 </head>
 
 <body>
+{% from 'components/icons.html' import icon with context %}
 
 {% include 'components/navbar.html' %}
 
@@ -196,6 +198,38 @@
 
 
     <!-- =====================================================
+         ENERGY VS TARGET (per day)
+         ===================================================== -->
+    {% set target = plan["summary"]["daily_calorie_target"] | float %}
+    {% if target > 0 %}
+    {% set ns = namespace(total=0) %}
+    {% for d in plan["days"] %}{% set ns.total = ns.total + (d["meal_total_calories"] | float) %}{% endfor %}
+    {% set avg_pct = ns.total / (plan["days"] | length) / target * 100 if plan["days"] else 0 %}
+    <section class="card energy-card" aria-labelledby="energy-title">
+        <div class="section-head">
+            <h2 id="energy-title">{{ 'Năng lượng thực đơn so với mục tiêu' if language == 'vi' else 'Menu energy vs. target' }}</h2>
+            <span class="status-count">{{ 'Trung bình đạt' if language == 'vi' else 'Average' }} <strong>&nbsp;{{ "%.0f"|format(avg_pct) }}%</strong>&nbsp;{{ 'mục tiêu' if language == 'vi' else 'of target' }}</span>
+        </div>
+        <ul class="energy-days">
+            {% for d in plan["days"] %}
+            {% set pct = (d["meal_total_calories"] | float) / target * 100 %}
+            <li class="{{ 'is-ok' if 90 <= pct <= 110 else 'is-off' }}">
+                <span class="energy-day">{{ translate(d["day"], language) }}</span>
+                <span class="energy-track" role="img" aria-label="{{ d['meal_total_calories'] }} / {{ target|int }} kcal">
+                    <span class="energy-band"></span>
+                    <span class="energy-fill" style="width: {{ [pct / 1.3, 100] | min }}%"></span>
+                    <span class="energy-target"></span>
+                </span>
+                <span class="energy-num">{{ d["meal_total_calories"] }} <small>/ {{ target|int }} kcal</small></span>
+            </li>
+            {% endfor %}
+        </ul>
+        <p class="bar-caption">{{ 'Vạch đậm: mục tiêu calo/ngày; vùng xanh: ±10% mục tiêu.' if language == 'vi' else 'Dark mark: daily calorie target; green zone: ±10% of target.' }}</p>
+    </section>
+    {% endif %}
+
+
+    <!-- =====================================================
          DAY TABS
          ===================================================== -->
 
@@ -221,9 +255,9 @@
 
             <span class="day-tab-badge">
                 {% if day["is_rest"] %}
-                    💤
+                    {{ icon('moon') }}
                 {% else %}
-                    🏋️
+                    {{ icon('dumbbell') }}
                 {% endif %}
             </span>
 
@@ -292,9 +326,9 @@
 
                 <h3>
                     {% if language == "vi" %}
-                        🍽️ Thực đơn dinh dưỡng
+                        {{ icon('utensils') }} Thực đơn dinh dưỡng
                     {% else %}
-                        🍽️ Nutrition Plan
+                        {{ icon('utensils') }} Nutrition Plan
                     {% endif %}
                 </h3>
 
@@ -503,9 +537,9 @@
 
                 <h3>
                     {% if language == "vi" %}
-                        🏋️ Kế hoạch vận động
+                        {{ icon('dumbbell') }} Kế hoạch vận động
                     {% else %}
-                        🏋️ Workout Plan
+                        {{ icon('dumbbell') }} Workout Plan
                     {% endif %}
                 </h3>
 
@@ -516,7 +550,7 @@
 
                 <div class="rest-day-card">
 
-                    <div class="rest-icon">💤</div>
+                    <div class="rest-icon">{{ icon('moon') }}</div>
 
                     <h4>
                         {% if language == "vi" %}
@@ -616,7 +650,7 @@
                         </span>
 
                         <span class="ex-tag burn">
-                            🔥 {{ day["exercise_calories"] }} kcal
+                            {{ icon('flame') }} {{ day["exercise_calories"] }} kcal
                         </span>
 
                     </div>
@@ -702,21 +736,25 @@
             <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
             <button type="submit" class="primary-link regenerate-link">
             {% if language == "vi" %}
-                🔄 Tạo lại kế hoạch khác
+                {{ icon('refresh') }} Tạo lại kế hoạch khác
             {% else %}
-                🔄 Generate New Plan
+                {{ icon('refresh') }} Generate New Plan
             {% endif %}
             </button>
         </form>
+
+        <button type="button" class="btn-outline print-button" onclick="window.print()">
+            {{ icon('printer') }} {{ 'In / lưu PDF' if language == 'vi' else 'Print / save PDF' }}
+        </button>
 
         <a
             href="{{ url_for('result') }}"
             class="primary-link back-link"
         >
             {% if language == "vi" %}
-                ← Quay lại kết quả phân tích
+                Quay lại kết quả phân tích
             {% else %}
-                ← Back to Analysis Results
+                Back to analysis results
             {% endif %}
         </a>
 
@@ -777,6 +815,7 @@ function showDay(index, button) {
 }
 </script>
 
+{% include 'components/footer.html' %}
 </body>
 
 </html>

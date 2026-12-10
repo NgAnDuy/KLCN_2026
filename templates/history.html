@@ -12,16 +12,18 @@
 
     <link
         rel="stylesheet"
-        href="{{ url_for('static', filename='style.css') }}"
+        href="{{ url_for('static', filename='style.css', v=asset_version|default(1)) }}"
     >
 
     <link
         rel="stylesheet"
-        href="{{ url_for('static', filename='history.css') }}"
+        href="{{ url_for('static', filename='history.css', v=asset_version|default(1)) }}"
     >
+    <link rel="icon" href="{{ url_for('static', filename='images/health_focus_icon.jpg') }}">
 </head>
 
 <body class="history-page">
+{% from 'components/icons.html' import icon with context %}
 
     {% include 'components/navbar.html' %}
 
@@ -57,7 +59,7 @@
                 <div class="history-user">
 
                     <span class="history-user-icon">
-                        👤
+                        {{ icon('user') }}
                     </span>
 
                     <span>
@@ -191,13 +193,13 @@
 
                                 <tr>
 
-                                    <td>
+                                    <td data-label="ID">
                                         <span class="history-record-id">
                                             #{{ record.id }}
                                         </span>
                                     </td>
 
-                                    <td>
+                                    <td data-label="{{ 'Ngày phân tích' if language == 'vi' else 'Date' }}">
                                         <span class="history-date">
                                             {{ record.created_at.strftime(
                                                 '%d/%m/%Y'
@@ -211,7 +213,7 @@
                                         </small>
                                     </td>
 
-                                    <td>
+                                    <td data-label="{{ 'Mục tiêu đã chọn' if language == 'vi' else 'Selected goal' }}">
                                         <span class="history-goal">
                                             {{ translate(
                                                 record.selected_goal,
@@ -220,7 +222,7 @@
                                         </span>
                                     </td>
 
-                                    <td>
+                                    <td data-label="{{ 'Dự đoán MLP' if language == 'vi' else 'MLP prediction' }}">
                                         <span class="history-prediction">
                                             {{ translate(
                                                 record.predicted_goal,
@@ -229,7 +231,7 @@
                                         </span>
                                     </td>
 
-                                    <td>
+                                    <td data-label="{{ 'Độ tin cậy' if language == 'vi' else 'Confidence' }}">
                                         <div class="history-confidence">
 
                                             <strong>
@@ -251,7 +253,7 @@
                                         </div>
                                     </td>
 
-                                    <td>
+                                    <td data-label="">
                                         <a
                                             class="history-view-button"
                                             href="{{ url_for(
@@ -265,7 +267,7 @@
                                                 View Result
                                             {% endif %}
 
-                                            <span>→</span>
+                                            {{ icon('arrow-right') }}
                                         </a>
                                     </td>
 
@@ -302,7 +304,7 @@
                 <div class="history-empty">
 
                     <div class="history-empty-icon">
-                        📋
+                        {{ icon('list') }}
                     </div>
 
                     <h3>
@@ -342,9 +344,6 @@
 
     </main>
 
-    <footer class="history-footer">
-        © Health Focus 2026
-    </footer>
-
+    {% include 'components/footer.html' %}
 </body>
 </html>

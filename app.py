@@ -1239,6 +1239,35 @@ def create_admin(username, password):
 
 
 # ============================================================
+# STATIC VERSION, REFERENCES AND ERROR PAGES
+# ============================================================
+
+@app.context_processor
+def inject_asset_version():
+    """Append the stylesheet's modification time to static URLs so browsers fetch new CSS."""
+    try:
+        version = int(os.path.getmtime(os.path.join(app.static_folder, "style.css")))
+    except OSError:
+        version = 1
+    return {"asset_version": version}
+
+
+@app.route("/sources")
+def sources():
+    return render_template("sources.html", language=get_language())
+
+
+@app.errorhandler(404)
+def page_not_found(error):
+    return render_template("errors/404.html", language=get_language()), 404
+
+
+@app.errorhandler(500)
+def internal_server_error(error):
+    return render_template("errors/500.html", language=get_language()), 500
+
+
+# ============================================================
 # RUN APPLICATION
 # ============================================================
 

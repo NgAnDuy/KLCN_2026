@@ -6,9 +6,9 @@
 .history-page {
     margin: 0;
     min-height: 100vh;
-    background: #f4f8f7;
-    color: #173743;
-    font-family: "DM Sans", Arial, sans-serif;
+    background: #F1F5F9;
+    color: #0F2A3D;
+    font-family: var(--font);
     font-size: 15px;
 }
 
@@ -16,11 +16,7 @@
 
 .history-page .health-navbar {
     width: 100%;
-    background: linear-gradient(
-        105deg,
-        #075463,
-        #167e88
-    );
+    background: #0F2A3D;
 }
 
 .history-page .nav-inner {
@@ -42,7 +38,7 @@
     gap: 12px;
 
     color: #ffffff;
-    font-family: Georgia, serif;
+    font-family: var(--font);
     font-size: 24px;
     font-weight: 700;
     text-decoration: none;
@@ -64,7 +60,7 @@
 }
 
 .history-page .health-brand em {
-    color: #b7e7c9;
+    color: #A5F3FC;
     font-style: normal;
 }
 
@@ -84,7 +80,7 @@
 }
 
 .history-page .account-dropdown a {
-    color: #173743;
+    color: #0F2A3D;
 }
 
 .history-page .health-navbar-links form {
@@ -92,13 +88,13 @@
 }
 
 .history-page .nav-user {
-    color: #e5f6f2;
+    color: #F1F5F9;
     font-size: 14px;
 }
 
 .history-page .nav-logout {
-    background: #ffbe58;
-    color: #173743;
+    background: #F59E0B;
+    color: #0F2A3D;
     padding: 10px 18px;
     border: none;
     border-radius: 10px;
@@ -125,13 +121,9 @@
     margin-bottom: 30px;
 
     border-radius: 24px;
-    border: 1px solid #dcebe8;
+    border: 1px solid #E2E8F0;
 
-    background: linear-gradient(
-        120deg,
-        #ffffff,
-        #e9f8f3
-    );
+    background: #FFFFFF;
 
     box-shadow: 0 12px 35px rgba(
         12,
@@ -144,7 +136,7 @@
 .history-eyebrow {
     margin-bottom: 12px;
 
-    color: #208d90;
+    color: #0E7490;
     font-size: 11px;
     font-weight: 800;
     letter-spacing: 2px;
@@ -153,10 +145,10 @@
 .history-header h1 {
     margin: 0 0 15px;
 
-    font-family: Georgia, serif;
+    font-family: var(--font);
     font-size: clamp(28px, 3vw, 39px);
     line-height: 1.2;
-    color: #075463;
+    color: #0F2A3D;
 }
 
 .history-header p {
@@ -165,7 +157,7 @@
 
     font-size: 15px;
     line-height: 1.75;
-    color: #657f87;
+    color: #5B6B7B;
 }
 
 .history-user {
@@ -176,11 +168,11 @@
     margin-top: 23px;
     padding: 9px 15px;
 
-    background: #e5f5ef;
-    border: 1px solid #d3eae3;
+    background: #F1F5F9;
+    border: 1px solid #E2E8F0;
     border-radius: 30px;
 
-    color: #23636c;
+    color: #0E7490;
     font-size: 13px;
 }
 
@@ -241,14 +233,14 @@
 
 .history-section-heading h2 {
     margin: 0 0 6px;
-    font-family: Georgia, serif;
+    font-family: var(--font);
     font-size: 25px;
-    color: #075463;
+    color: #0F2A3D;
 }
 
 .history-section-heading p {
     margin: 0;
-    color: #6c828c;
+    color: #5B6B7B;
     font-size: 14px;
 }
 
@@ -260,11 +252,7 @@
 
     padding: 12px 20px;
 
-    background: linear-gradient(
-        110deg,
-        #0e6976,
-        #239e9c
-    );
+    background: #0E7490;
 
     border-radius: 11px;
 
@@ -311,11 +299,7 @@
 }
 
 .history-table thead {
-    background: linear-gradient(
-        105deg,
-        #126d7c,
-        #329fac
-    );
+    background: #0F2A3D;
 }
 
 .history-table th {
@@ -393,7 +377,7 @@
 .history-confidence strong {
     display: block;
     margin-bottom: 7px;
-    color: #167e88;
+    color: #0E7490;
     font-size: 14px;
 }
 
@@ -408,29 +392,21 @@
 
     appearance: none;
     -webkit-appearance: none;
-    background: #e2efed;
+    background: #F1F5F9;
 }
 
 .history-progress-native::-webkit-progress-bar {
-    background: #e2efed;
+    background: #F1F5F9;
     border-radius: 10px;
 }
 
 .history-progress-native::-webkit-progress-value {
-    background: linear-gradient(
-        90deg,
-        #167e88,
-        #64cba7
-    );
+    background: #0E7490;
     border-radius: 10px;
 }
 
 .history-progress-native::-moz-progress-bar {
-    background: linear-gradient(
-        90deg,
-        #167e88,
-        #64cba7
-    );
+    background: #0E7490;
     border-radius: 10px;
 }
 
@@ -445,7 +421,7 @@
     padding: 10px 14px;
 
     border-radius: 9px;
-    background: #ffbe58;
+    background: #F59E0B;
 
     color: #24333a;
     font-size: 12px;
@@ -500,21 +476,21 @@
 
 .history-empty h3 {
     margin-bottom: 10px;
-    color: #075463;
+    color: #0F2A3D;
     font-size: 23px;
 }
 
 .history-empty p {
     max-width: 430px;
     margin: 0 auto 25px;
-    color: #6c828c;
+    color: #5B6B7B;
 }
 
 /* FOOTER */
 
 .history-footer {
     padding: 25px 20px;
-    background: #075463;
+    background: #0F2A3D;
     color: #d7efeb;
     text-align: center;
     font-size: 13px;

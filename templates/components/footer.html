@@ -1,0 +1,12 @@
+{% set lang = session.get('language', language|default('vi')) %}
+<footer class="app-footer">
+    <div class="app-footer-inner">
+        <p class="app-footer-note">
+            {{ 'Health Focus là công cụ tham khảo phục vụ khóa luận tốt nghiệp, không thay thế chẩn đoán hay tư vấn của bác sĩ và chuyên gia dinh dưỡng.' if lang == 'vi' else 'Health Focus is a reference tool built for a graduation thesis. It does not replace diagnosis or advice from a doctor or dietitian.' }}
+        </p>
+        <nav class="app-footer-links" aria-label="{{ 'Liên kết chân trang' if lang == 'vi' else 'Footer links' }}">
+            <a href="{{ url_for('sources') }}">{{ 'Nguồn tham khảo' if lang == 'vi' else 'References' }}</a>
+            <span>© {{ 'Health Focus · KLCN-CNTT180' }}</span>
+        </nav>
+    </div>
+</footer>

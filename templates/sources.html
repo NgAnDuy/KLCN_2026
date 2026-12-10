@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="{{ language }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Health Focus | {{ 'Nguồn tham khảo' if language == 'vi' else 'References' }}</title>
+    <link rel="icon" href="{{ url_for('static', filename='images/health_focus_icon.jpg') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css', v=asset_version|default(1)) }}">
+</head>
+<body>
+{% include 'components/navbar.html' %}
+{% from 'components/icons.html' import icon with context %}
+{% set vi = language == 'vi' %}
+<main class="container sources-page">
+    <header>
+        <h1>{{ 'Nguồn tham khảo' if vi else 'References' }}</h1>
+        <p>{{ 'Các ngưỡng và công thức trong Health Focus lấy từ những tài liệu dưới đây. Số trong ngoặc vuông là số thứ tự trong báo cáo khóa luận.' if vi else 'Thresholds and formulas in Health Focus come from the documents below. Numbers in brackets match the thesis reference list.' }}</p>
+    </header>
+
+    {% set groups = [
+        (('Chỉ số BMI', 'BMI thresholds'), 'target', [
+            ('[1]', 'World Health Organization, “Obesity: Preventing and managing the global epidemic,” WHO Technical Report Series, no. 894, 2000.', None),
+            ('[2]', 'Bộ Y tế, “Hướng dẫn chẩn đoán và điều trị bệnh béo phì,” Quyết định 2892/QĐ-BYT, 22/10/2022, Bảng 4.1.', None),
+            ('[42]', 'World Health Organization, “Obesity and overweight,” Fact sheet.', 'https://www.who.int/en/news-room/fact-sheets/detail/obesity-and-overweight'),
+            ('[43]', 'WHO Expert Consultation, “Appropriate body-mass index for Asian populations…,” The Lancet, vol. 363, no. 9403, 2004.', None)
+        ]),
+        (('Năng lượng và dinh dưỡng', 'Energy and nutrition'), 'utensils', [
+            ('[3]', 'M. D. Mifflin et al., “A new predictive equation for resting energy expenditure in healthy individuals,” Am. J. Clin. Nutr., vol. 51, no. 2, 1990.', None),
+            ('[12]', 'Bộ Y tế, Viện Dinh dưỡng, Nhu cầu dinh dưỡng khuyến nghị cho người Việt Nam. NXB Y học, 2016.', None),
+            ('[37]', 'Viện Dinh dưỡng, “500 món ăn thông dụng.”', 'https://chuyentrang.viendinhduong.vn/FileUpload/Documents/500%20mon%20an%20thong%20dung/%2814%29%20Pho.PDF'),
+            ('[39]', 'U.S. Department of Agriculture, “FoodData Central.”', 'https://fdc.nal.usda.gov/'),
+            ('[40]', 'Viện Dinh dưỡng, “Tra cứu giá trị dinh dưỡng của món ăn.”', 'https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-mon-an')
+        ]),
+        (('Vận động', 'Physical activity'), 'activity', [
+            ('[26]', 'C. Tudor-Locke, D. R. Bassett Jr., “How many steps/day are enough?” Sports Medicine, vol. 34, no. 1, 2004.', None),
+            ('[27]', 'A. E. Paluch et al., “Daily steps and all-cause mortality,” Lancet Public Health, vol. 7, no. 3, 2022.', None),
+            ('[28]', 'World Health Organization, WHO Guidelines on Physical Activity and Sedentary Behaviour, 2020.', None),
+            ('[38]', 'B. E. Ainsworth et al., “2011 Compendium of physical activities,” Med. Sci. Sports Exerc., vol. 43, no. 8, 2011.', None)
+        ]),
+        (('Giấc ngủ và nước uống', 'Sleep and hydration'), 'moon', [
+            ('[29]', 'M. Hirshkowitz et al., “National Sleep Foundation’s updated sleep duration recommendations,” Sleep Health, vol. 1, no. 4, 2015.', None),
+            ('[30]', 'N. F. Watson et al., “Recommended amount of sleep for a healthy adult,” J. Clin. Sleep Med., vol. 11, no. 6, 2015.', None),
+            ('[32]', 'EFSA Panel on Dietetic Products, Nutrition and Allergies, “Scientific opinion on dietary reference values for water,” EFSA Journal, 2010.', None),
+            ('[33]', 'Institute of Medicine, Dietary Reference Intakes for Water, Potassium, Sodium, Chloride, and Sulfate, 2005.', None)
+        ])
+    ] %}
+
+    {% for title, ic, refs in groups %}
+    <section class="card">
+        <h2>{{ icon(ic) }} {{ title[0] if vi else title[1] }}</h2>
+        <ol class="ref-list">
+            {% for num, text, url in refs %}
+            <li><span class="ref-num">{{ num }}</span>
+                <span>{{ text }}{% if url %} <a href="{{ url }}" target="_blank" rel="noopener noreferrer">{{ 'Mở nguồn' if vi else 'Open source' }}</a>{% endif %}</span>
+            </li>
+            {% endfor %}
+        </ol>
+    </section>
+    {% endfor %}
+
+    <section class="card health-safety-note">
+        <h2>{{ icon('info') }} {{ 'Lưu ý' if vi else 'Note' }}</h2>
+        <p>{{ 'Điểm cộng của luật chuyên gia (ví dụ +2, +4) là tham số thực nghiệm của nhóm, chưa được chuyên gia dinh dưỡng thẩm định. Mô hình MLP được huấn luyện trên dữ liệu người trưởng thành 18–60 tuổi.' if vi else 'Expert rule points (e.g. +2, +4) are experimental project settings, not yet reviewed by a dietitian. The MLP was trained on data from adults aged 18–60.' }}</p>
+    </section>
+</main>
+{% include 'components/footer.html' %}
+</body>
+</html>

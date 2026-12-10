@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="{{ language|default('vi') }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Health Focus | {{ 'Lỗi hệ thống' if language == 'vi' else 'Server error' }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<main class="container error-page">
+    <section class="card error-card">
+        <p class="error-code">500</p>
+        <h1>{{ 'Hệ thống gặp lỗi khi xử lý yêu cầu' if language == 'vi' else 'Something went wrong on our side' }}</h1>
+        <p>{{ 'Dữ liệu bạn đã lưu không bị ảnh hưởng. Hãy tải lại trang hoặc thử phân tích lại sau ít phút.' if language == 'vi' else 'Your saved data is not affected. Reload the page or try the analysis again in a few minutes.' }}</p>
+        <div class="bottom-actions">
+            <a class="primary-link" href="/">{{ 'Về trang chủ' if language == 'vi' else 'Go to home' }}</a>
+        </div>
+    </section>
+</main>
+</body>
+</html>

@@ -3,10 +3,12 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="{{ url_for('static', filename='images/health_focus_icon.jpg') }}">
     <title>{{ 'Hồ sơ sức khỏe' if language == 'vi' else 'Health profile' }} | Health Focus</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css', v=asset_version|default(1)) }}">
 </head>
 <body>
+{% from 'components/icons.html' import icon with context %}
 {% include 'components/navbar.html' %}
 <main class="container">
     <header>
@@ -50,5 +52,6 @@
         <a class="primary-link" href="{{ url_for('health_form') }}">{{ 'Cập nhật thông tin' if language == 'vi' else 'Update information' }}</a>
     </div>
 </main>
+{% include 'components/footer.html' %}
 </body>
 </html>

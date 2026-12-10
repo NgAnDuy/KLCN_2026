@@ -4,10 +4,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="{{ url_for('static', filename='images/health_focus_icon.jpg') }}">
     <title>Health Focus | Analysis</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css', v=asset_version|default(1)) }}">
 </head>
 <body>
+{% from 'components/icons.html' import icon with context %}
 {% include 'components/navbar.html' %}
 
 <main class="container">
@@ -35,7 +37,7 @@
     <form method="POST" action="{{ url_for('health_form') }}">
         <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
         <section class="card">
-            <h2>🎯 {{ 'Mục tiêu của bạn' if language == 'vi' else 'Your Goal' }}</h2>
+            <h2>{{ icon('target') }} {{ 'Mục tiêu của bạn' if language == 'vi' else 'Your Goal' }}</h2>
             <div class="field">
                 <label for="goal">
                     {{ 'Mục tiêu sức khỏe' if language == 'vi' else 'Health Goal' }}
@@ -53,7 +55,7 @@
         </section>
 
         <section class="card">
-            <h2>👤 {{ 'Thông tin cơ thể' if language == 'vi' else 'Body Information' }}</h2>
+            <h2>{{ icon('user') }} {{ 'Thông tin cơ thể' if language == 'vi' else 'Body Information' }}</h2>
             <fieldset class="analysis-profile-fieldset">
                 <legend>{{ 'Chuẩn phân tích BMI' if language == 'vi' else 'BMI analysis reference' }}</legend>
                 <div class="analysis-profile-options">
@@ -83,8 +85,9 @@
                 </div>
                 <div class="field">
                     <label for="age">{{ 'Tuổi' if language == 'vi' else 'Age' }}</label>
-                    <input type="number" name="age" id="age"
+                    <input type="number" name="age" id="age" aria-describedby="age-hint" inputmode="numeric"
                            min="18" max="100" value="{{ profile_data.get('age', '') }}" required>
+                    <small class="field-hint" id="age-hint">{{ 'Mô hình được huấn luyện trên dữ liệu người 18–60 tuổi.' if language == 'vi' else 'The model was trained on adults aged 18–60.' }}</small>
                 </div>
 
                 <div class="field">
@@ -122,8 +125,19 @@
             </div>
         </section>
 
+        <section class="card live-preview" aria-live="polite" aria-labelledby="preview-title">
+            <h2 id="preview-title">{{ icon('chart') }} {{ 'Xem nhanh chỉ số của bạn' if language == 'vi' else 'Your numbers at a glance' }}</h2>
+            <div class="preview-grid">
+                <div class="preview-item"><span>BMI</span><strong id="pv-bmi">—</strong><small id="pv-bmi-cat">{{ 'Nhập chiều cao và cân nặng' if language == 'vi' else 'Enter height and weight' }}</small></div>
+                <div class="preview-item"><span>BMR</span><strong id="pv-bmr">—</strong><small>kcal/{{ 'ngày' if language == 'vi' else 'day' }}</small></div>
+                <div class="preview-item"><span>TDEE</span><strong id="pv-tdee">—</strong><small id="pv-tdee-note">{{ 'Cần thêm tuổi, giới tính, mức hoạt động' if language == 'vi' else 'Needs age, gender and activity level' }}</small></div>
+                <div class="preview-item"><span>{{ 'Ăn vào so với TDEE' if language == 'vi' else 'Intake vs TDEE' }}</span><strong id="pv-bal">—</strong><small id="pv-bal-note">{{ 'Cần năng lượng ăn vào' if language == 'vi' else 'Needs calories consumed' }}</small></div>
+            </div>
+            <p class="field-hint">{{ 'Tính bằng công thức Mifflin–St Jeor giống hệ thống; kết quả chính thức có sau khi bấm phân tích.' if language == 'vi' else 'Calculated with the same Mifflin–St Jeor formula; the official result appears after you run the analysis.' }}</p>
+        </section>
+
         <section class="card">
-            <h2>🏃 {{ 'Hoạt động thể chất' if language == 'vi'
+            <h2>{{ icon('activity') }} {{ 'Hoạt động thể chất' if language == 'vi'
                        else 'Physical Activity' }}</h2>
 
             <div class="form-grid">
@@ -195,7 +209,7 @@
         </section>
 
         <section class="card">
-            <h2>🥗 {{ 'Dinh dưỡng và sinh hoạt' if language == 'vi'
+            <h2>{{ icon('utensils') }} {{ 'Dinh dưỡng và sinh hoạt' if language == 'vi'
                        else 'Nutrition & Lifestyle' }}</h2>
 
             <div class="form-grid">
@@ -231,7 +245,7 @@
         </section>
 
         <section class="card">
-            <h2>🥜 {{ 'Dị ứng thực phẩm' if language == 'vi' else 'Food Allergies' }}</h2>
+            <h2>{{ icon('nut') }} {{ 'Dị ứng thực phẩm' if language == 'vi' else 'Food Allergies' }}</h2>
             <p>{{ 'Chọn các dị ứng đã biết. Có thể chọn nhiều mục hoặc để trống.' if language == 'vi' else 'Select known food allergies; you may choose several or leave this blank.' }}</p>
             <fieldset class="health-choice-group">
                 <legend>{{ 'Dị ứng thực phẩm' if language == 'vi' else 'Food Allergies' }}</legend>
@@ -258,11 +272,57 @@
 
         <div class="bottom-actions">
             <button type="submit">
-                ✦ {{ 'Bắt đầu phân tích' if language == 'vi'
-                     else 'Start Analysis' }} →
+                {{ 'Bắt đầu phân tích' if language == 'vi'
+                     else 'Start Analysis' }}
             </button>
         </div>
     </form>
 </main>
+
+<script>
+(function () {
+    var vi = {{ 'true' if language == 'vi' else 'false' }};
+    var F = { sedentary: 1.2, light: 1.375, moderate: 1.55, active: 1.725, "very active": 1.9 };
+    function num(id) { var el = document.getElementById(id); var v = el ? parseFloat(el.value) : NaN; return isFinite(v) ? v : NaN; }
+    function fmt(v, d) { var t = v.toFixed(d); return vi ? t.replace(".", ",") : t; }
+    function val(id) { var el = document.getElementById(id); return el ? el.value : ""; }
+    function profile() { var r = document.querySelector('input[name="analysis_profile"]:checked'); return r ? r.value : "current"; }
+    function bmiCat(b) {
+        var asia = profile() === "vietnam_asia";
+        var cuts = asia ? [18.5, 23, 25, 30] : [18.5, 25, 30, 1e9];
+        var names = vi ? (asia ? ["Thiếu cân", "Bình thường", "Thừa cân", "Béo phì độ I", "Béo phì độ II"] : ["Thiếu cân", "Bình thường", "Thừa cân", "Béo phì"])
+                       : (asia ? ["Underweight", "Normal", "Overweight", "Obesity I", "Obesity II"] : ["Underweight", "Normal", "Overweight", "Obese"]);
+        for (var i = 0; i < cuts.length; i++) { if (b < cuts[i]) return names[i]; }
+        return names[names.length - 1];
+    }
+    function update() {
+        var h = num("height_cm"), w = num("weight_kg"), a = num("age"), g = val("gender"), act = val("activity_level").toLowerCase(), c = num("calories_consumed");
+        var std = profile() === "vietnam_asia" ? (vi ? " (Bộ Y tế)" : " (Vietnam MoH)") : " (WHO)";
+        if (h > 0 && w > 0) {
+            var b = w / Math.pow(h / 100, 2);
+            document.getElementById("pv-bmi").textContent = fmt(b, 1);
+            document.getElementById("pv-bmi-cat").textContent = bmiCat(b) + std;
+        }
+        if (h > 0 && w > 0 && a > 0 && g) {
+            var bmr = 10 * w + 6.25 * h - 5 * a + (g.toLowerCase() === "male" ? 5 : -161);
+            document.getElementById("pv-bmr").textContent = Math.round(bmr).toLocaleString(vi ? "vi-VN" : "en-US");
+            if (F[act]) {
+                var tdee = bmr * F[act];
+                document.getElementById("pv-tdee").textContent = Math.round(tdee).toLocaleString(vi ? "vi-VN" : "en-US");
+                document.getElementById("pv-tdee-note").textContent = "kcal/" + (vi ? "ngày" : "day");
+                if (c > 0) {
+                    var pct = (c - tdee) / tdee * 100;
+                    document.getElementById("pv-bal").textContent = (pct > 0 ? "+" : "") + fmt(pct, 1) + "%";
+                    document.getElementById("pv-bal-note").textContent = Math.abs(pct) <= 10 ? (vi ? "Trong khoảng ±10%" : "Within ±10%") : (pct < 0 ? (vi ? "Thấp hơn TDEE" : "Below TDEE") : (vi ? "Cao hơn TDEE" : "Above TDEE"));
+                }
+            }
+        }
+    }
+    document.addEventListener("input", update);
+    document.addEventListener("change", update);
+    update();
+})();
+</script>
+{% include 'components/footer.html' %}
 </body>
 </html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="{{ language|default('vi') }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Health Focus | {{ 'Không tìm thấy trang' if language == 'vi' else 'Page not found' }}</title>
+    <link rel="icon" href="{{ url_for('static', filename='images/health_focus_icon.jpg') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css', v=asset_version|default(1)) }}">
+</head>
+<body>
+{% include 'components/navbar.html' %}
+<main class="container error-page">
+    <section class="card error-card">
+        <p class="error-code">404</p>
+        <h1>{{ 'Không tìm thấy trang này' if language == 'vi' else 'This page could not be found' }}</h1>
+        <p>{{ 'Đường dẫn có thể đã sai hoặc trang đã được chuyển đi. Bạn có thể quay lại trang phân tích để tiếp tục.' if language == 'vi' else 'The link may be wrong or the page has moved. Go back to the analysis page to continue.' }}</p>
+        <div class="bottom-actions">
+            <a class="primary-link" href="{{ url_for('health_form') }}">{{ 'Về trang phân tích' if language == 'vi' else 'Go to analysis' }}</a>
+            <a class="btn-outline" href="{{ url_for('language') }}">{{ 'Về trang chủ' if language == 'vi' else 'Go to home' }}</a>
+        </div>
+    </section>
+</main>
+{% include 'components/footer.html' %}
+</body>
+</html>

@@ -4,15 +4,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="{{ url_for('static', filename='images/health_focus_icon.jpg') }}">
     <title>Health Focus | Health Status</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css', v=asset_version|default(1)) }}">
 </head>
 <body>
+{% from 'components/icons.html' import icon with context %}
 {% include 'components/navbar.html' %}
 
 <main class="container">
     <header>
-        <h1>💚 {{ 'Theo dõi thể trạng' if language == 'vi'
+        <h1>{{ icon('heart') }} {{ 'Theo dõi thể trạng' if language == 'vi'
                     else 'Current Health Status' }}</h1>
         <p>
             {{ 'Các chỉ số sức khỏe được phân loại thành ổn định và cần cân nhắc.'
@@ -48,7 +50,7 @@
     </div>
 
     <section class="card">
-        <h2>✓ {{ 'Các chỉ số đang ổn định' if language == 'vi'
+        <h2>{{ icon('check') }} {{ 'Các chỉ số đang ổn định' if language == 'vi'
                    else 'Stable Indicators' }}</h2>
 
         <div class="health-detail-grid">
@@ -80,7 +82,7 @@
     </section>
 
     <section class="card">
-        <h2>⚠ {{ 'Các chỉ số cần cân nhắc' if language == 'vi'
+        <h2>{{ icon('alert') }} {{ 'Các chỉ số cần cân nhắc' if language == 'vi'
                    else 'Indicators Needing Attention' }}</h2>
 
         <div class="health-detail-grid">
@@ -114,8 +116,8 @@
 
     <div class="bottom-actions">
         <a class="primary-link" href="{{ url_for('result') }}">
-            {{ '← Quay lại kết quả' if language == 'vi'
-               else '← Back to Results' }}
+            {{ 'Quay lại kết quả' if language == 'vi'
+               else 'Back to results' }}
         </a>
 
         <a class="btn-outline" href="{{ url_for('history') }}">
@@ -124,5 +126,6 @@
         </a>
     </div>
 </main>
+{% include 'components/footer.html' %}
 </body>
 </html>
