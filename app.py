@@ -1073,7 +1073,9 @@ def weekly_plan():
     if record.user_id != current_user.id:
         abort(404)
     result = record.result_data
-    if record.input_data.get("medical_conditions") or record.input_data.get("allergies"):
+    # Older analyses may still carry medical conditions; the weekly planner
+    # has no condition-specific rules, so those keep the review page.
+    if record.input_data.get("medical_conditions"):
         return render_template(
             "weekly_plan_review.html",
             language=get_language(),
@@ -1081,6 +1083,7 @@ def weekly_plan():
             medical_conditions=record.input_data.get("medical_conditions", []),
             allergies=record.input_data.get("allergies", []),
         )
+    allergies = record.input_data.get("allergies", [])
     if record.weekly_plan is None:
         calculated = result["calculated"]
         record.weekly_plan = make_json_safe(generate_weekly_plan(
@@ -1088,6 +1091,7 @@ def weekly_plan():
             expert_result=result["expert"],
             calculated=calculated,
             weight_kg=float(calculated.get("weight_kg", record.input_data["weight_kg"])),
+            allergies=allergies,
         ))
         db.session.commit()
     return render_template("weekly_plan.html", plan=record.weekly_plan,

@@ -436,7 +436,7 @@
 
     <div class="bottom-actions">
         <a class="primary-link" href="{{ url_for('weekly_plan') }}">
-            {% if medical_conditions or allergies %}
+            {% if medical_conditions %}
                 {{ 'Thông tin về kế hoạch 7 ngày' if vi else 'About the 7-day plan' }}
             {% else %}
                 {{ 'Xem kế hoạch 7 ngày' if vi else 'View 7-day plan' }}

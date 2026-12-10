@@ -198,6 +198,33 @@
 
 
     <!-- =====================================================
+         ALLERGY SCREENING
+         ===================================================== -->
+    {% set screening = plan.get("allergy_screening") or {} %}
+    {% if screening.get("allergies") %}
+    {% set allergy_names = {
+        'milk': ('Sữa', 'Milk'), 'egg': ('Trứng', 'Eggs'),
+        'peanut': ('Đậu phộng', 'Peanuts'), 'soy': ('Đậu nành', 'Soy'),
+        'wheat': ('Lúa mì', 'Wheat'), 'shellfish': ('Tôm, cua', 'Shellfish'),
+        'fish': ('Cá', 'Fish'), 'tree_nuts': ('Hạt cây', 'Tree nuts'),
+        'sesame': ('Mè, vừng', 'Sesame')
+    } %}
+    <section class="card health-safety-note allergy-plan-note" aria-labelledby="allergy-plan-title">
+        <h2 id="allergy-plan-title">{{ icon('shield') }} {{ 'Thực đơn đã loại món theo dị ứng của bạn' if language == 'vi' else 'Menu filtered for your allergies' }}</h2>
+        <p>
+            <strong>{{ 'Dị ứng đã khai báo' if language == 'vi' else 'Declared allergies' }}:</strong>
+            {% for code in screening.allergies %}{{ allergy_names.get(code, (code, code))[0 if language == 'vi' else 1] }}{{ ', ' if not loop.last else '' }}{% endfor %}.
+            {{ 'Đã loại' if language == 'vi' else 'Excluded' }} <strong>{{ screening.get('excluded_count', 0) }}</strong>
+            {{ 'thực phẩm chứa dị nguyên này hoặc chưa có thông tin dị nguyên.' if language == 'vi' else 'foods that contain these allergens or have no allergen data.' }}
+        </p>
+        {% if screening.get('missing_roles', 0) > 0 %}
+        <p>{{ 'Có' if language == 'vi' else 'There are' }} <strong>{{ screening.missing_roles }}</strong> {{ 'vị trí trong các bữa không còn món phù hợp nên được để trống, vì vậy năng lượng một số bữa có thể thấp hơn mục tiêu.' if language == 'vi' else 'meal slots left empty because no suitable food remained, so some meals may fall below the energy target.' }}</p>
+        {% endif %}
+        <p class="field-hint">{{ 'Bộ lọc dựa trên dữ liệu dị nguyên của từng thực phẩm. Hãy kiểm tra nhãn, nguyên liệu và nguy cơ lẫn chéo khi chế biến trước khi ăn.' if language == 'vi' else 'Filtering relies on each food\'s allergen data. Check labels, ingredients and cross-contact during preparation before eating.' }}</p>
+    </section>
+    {% endif %}
+
+    <!-- =====================================================
          ENERGY VS TARGET (per day)
          ===================================================== -->
     {% set target = plan["summary"]["daily_calorie_target"] | float %}
