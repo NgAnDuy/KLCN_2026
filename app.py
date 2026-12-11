@@ -1194,13 +1194,53 @@ def admin_user_detail(user_id):
                            user=user, records=records, translate=translate)
 
 
+def _result_view_data(record):
+    """Fill fields older or partial records may lack, so result.html renders."""
+    data = dict(record.result_data or {})
+    data.setdefault("selected_goal", record.selected_goal)
+    data.setdefault("predicted_goal", record.predicted_goal)
+    data.setdefault("confidence", record.confidence or 0)
+    data.setdefault("probabilities", [])
+    data.setdefault("health_status", {"items": [], "stable_count": 0, "warning_count": 0})
+    data.setdefault("recommendations", {})
+    data.setdefault("expert", {})
+    data.setdefault("calculated", {})
+    return data
+
+
 @app.route("/admin/analyses/<int:analysis_id>")
 @admin_required
 def admin_analysis_detail(analysis_id):
+    """Show a user's saved result exactly as the user sees it, read-only."""
     record = db.get_or_404(HealthAnalysis, analysis_id)
     audit_access("view_analysis", record.user_id, analysis_id)
-    return render_template("admin/analysis_detail.html", language=get_language(),
-                           record=record, translate=translate)
+    return render_template(
+        "result.html",
+        result=_result_view_data(record),
+        language=get_language(),
+        translate=translate,
+        admin_view=True,
+        admin_record=record,
+    )
+
+
+@app.route("/admin/analyses/<int:analysis_id>/weekly-plan")
+@admin_required
+def admin_analysis_weekly_plan(analysis_id):
+    """Show the weekly plan the user already generated. Never creates one."""
+    record = db.get_or_404(HealthAnalysis, analysis_id)
+    if record.weekly_plan is None:
+        abort(404)
+    audit_access("view_weekly_plan", record.user_id, analysis_id)
+    return render_template(
+        "weekly_plan.html",
+        plan=record.weekly_plan,
+        result=_result_view_data(record),
+        language=get_language(),
+        translate=translate,
+        admin_view=True,
+        admin_record=record,
+    )
 
 
 @app.route("/admin/users/<int:user_id>/status", methods=["POST"])

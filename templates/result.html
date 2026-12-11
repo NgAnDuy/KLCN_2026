@@ -44,10 +44,20 @@
 {% set conflict = result.get('expert', {}).get('conflict_level', 'UNKNOWN') | upper %}
 
 <main class="container result-page">
+{% if admin_view %}
+{% set owner = admin_record.user %}
+<div class="admin-view-banner" role="note">
+    <div>
+        <strong>{{ 'Chế độ xem của quản trị viên · chỉ xem' if language == 'vi' else 'Administrator view · read-only' }}</strong>
+        <span>{{ 'Người dùng' if language == 'vi' else 'User' }}: <b>{{ owner.display_name if owner.display_name is defined and owner.display_name else owner.username }}</b> ({{ owner.username }}) · {{ 'Phân tích' if language == 'vi' else 'Analysis' }} #{{ admin_record.id }} · {{ admin_record.created_at.strftime('%d/%m/%Y %H:%M') if admin_record.created_at else '' }}</span>
+    </div>
+    <a class="btn-outline" href="{{ url_for('admin_user_detail', user_id=admin_record.user_id) }}">{{ 'Về hồ sơ người dùng' if language == 'vi' else 'Back to user profile' }}</a>
+</div>
+{% endif %}
     <header class="result-header">
         <div>
             <h1>{{ 'Kết quả phân tích' if vi else 'Analysis results' }}</h1>
-            <p>{{ 'Hồ sơ của bạn được MLP dự đoán, luật chuyên gia đối chiếu, rồi kết hợp thành mục tiêu cuối.' if vi else 'Your profile is predicted by the MLP, checked by expert rules, then combined into a final goal.' }}</p>
+            <p>{{ ('Hồ sơ của người dùng' if admin_view else 'Hồ sơ của bạn') ~ ' được MLP dự đoán, luật chuyên gia đối chiếu, rồi kết hợp thành mục tiêu cuối.' if vi else 'Your profile is predicted by the MLP, checked by expert rules, then combined into a final goal.' }}</p>
         </div>
         <span class="profile-chip" role="status">
             {% if profile == 'vietnam_asia' %}
@@ -285,7 +295,9 @@
             {% endfor %}
         </div>
         <div class="bottom-actions">
+            {% if not admin_view %}
             <a class="primary-link" href="{{ url_for('health_status') }}">{{ 'Xem chi tiết thể trạng' if vi else 'View health details' }}</a>
+            {% endif %}
         </div>
     </section>
 
@@ -434,6 +446,28 @@
         </ol>
     </section>
 
+    {% if admin_view %}
+    {# ---------- read-only extras for administrators ---------- #}
+    <section class="card" aria-labelledby="input-title">
+        <h2 id="input-title">{{ 'Chỉ số người dùng đã nhập' if vi else 'Data submitted by the user' }}</h2>
+        <div class="admin-input-grid">
+            {% for key, value in admin_record.input_data.items() %}
+            <div class="admin-input-item">
+                <span>{{ key.replace('_', ' ') }}</span>
+                <strong>{% if value is iterable and value is not string %}{{ value | join(', ') if value else '—' }}{% else %}{{ value }}{% endif %}</strong>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+    <div class="bottom-actions">
+        {% if admin_record.weekly_plan %}
+            <a class="primary-link" href="{{ url_for('admin_analysis_weekly_plan', analysis_id=admin_record.id) }}">{{ 'Xem kế hoạch 7 ngày đã lưu' if vi else 'View saved 7-day plan' }}</a>
+        {% else %}
+            <span class="bar-caption">{{ 'Người dùng chưa mở kế hoạch 7 ngày cho lượt phân tích này.' if vi else 'The user has not opened a 7-day plan for this analysis.' }}</span>
+        {% endif %}
+        <a class="btn-outline" href="{{ url_for('admin_user_detail', user_id=admin_record.user_id) }}">{{ 'Về hồ sơ người dùng' if vi else 'Back to user profile' }}</a>
+    </div>
+    {% else %}
     <div class="bottom-actions">
         <a class="primary-link" href="{{ url_for('weekly_plan') }}">
             {% if medical_conditions %}
@@ -445,6 +479,7 @@
         <a class="btn-outline" href="{{ url_for('new_analysis') }}">{{ 'Phân tích mới' if vi else 'New analysis' }}</a>
         <a class="btn-outline" href="{{ url_for('history') }}">{{ 'Xem lịch sử' if vi else 'View history' }}</a>
     </div>
+    {% endif %}
 </main>
 {% include 'components/footer.html' %}
 </body>

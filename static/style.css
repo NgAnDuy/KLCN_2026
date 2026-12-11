@@ -1359,3 +1359,12 @@ button .icon, a .icon { width: 1.05em; height: 1.05em; }
   .app-footer-inner { padding: 18px 14px; }
 }
 @media print { .app-footer, .print-button, .weekly-actions { display: none !important; } }
+
+/* Admin read-only view */
+.admin-view-banner { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding: 14px 18px; margin-bottom: 18px; border-radius: 14px; background: #F5F3FF; border: 1px solid #DDD6FE; }
+.admin-view-banner strong { display: block; color: #5B21B6; }
+.admin-view-banner span { font-size: 14px; color: #334155; }
+.admin-input-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+.admin-input-item { padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; background: #F8FAFC; display: grid; gap: 2px; }
+.admin-input-item span { font-size: 12.5px; color: var(--muted); text-transform: capitalize; }
+.admin-input-item strong { font-size: 15px; color: var(--deep); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }

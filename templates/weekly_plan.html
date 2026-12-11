@@ -32,6 +32,16 @@
 {% include 'components/navbar.html' %}
 
 <main class="container weekly-page">
+{% if admin_view %}
+{% set owner = admin_record.user %}
+<div class="admin-view-banner" role="note">
+    <div>
+        <strong>{{ 'Chế độ xem của quản trị viên · chỉ xem' if language == 'vi' else 'Administrator view · read-only' }}</strong>
+        <span>{{ 'Người dùng' if language == 'vi' else 'User' }}: <b>{{ owner.display_name if owner.display_name is defined and owner.display_name else owner.username }}</b> ({{ owner.username }}) · {{ 'Phân tích' if language == 'vi' else 'Analysis' }} #{{ admin_record.id }} · {{ admin_record.created_at.strftime('%d/%m/%Y %H:%M') if admin_record.created_at else '' }}</span>
+    </div>
+    <a class="btn-outline" href="{{ url_for('admin_user_detail', user_id=admin_record.user_id) }}">{{ 'Về hồ sơ người dùng' if language == 'vi' else 'Back to user profile' }}</a>
+</div>
+{% endif %}
 
     <!-- =====================================================
          HEADER
@@ -759,6 +769,7 @@
 
     <div class="bottom-actions weekly-actions">
 
+        {% if not admin_view %}
         <form method="post" action="{{ url_for('regenerate_weekly_plan') }}">
             <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
             <button type="submit" class="primary-link regenerate-link">
@@ -769,13 +780,14 @@
             {% endif %}
             </button>
         </form>
+        {% endif %}
 
         <button type="button" class="btn-outline print-button" onclick="window.print()">
             {{ icon('printer') }} {{ 'In / lưu PDF' if language == 'vi' else 'Print / save PDF' }}
         </button>
 
         <a
-            href="{{ url_for('result') }}"
+            href="{{ url_for('admin_analysis_detail', analysis_id=admin_record.id) if admin_view else url_for('result') }}"
             class="primary-link back-link"
         >
             {% if language == "vi" %}
@@ -785,6 +797,7 @@
             {% endif %}
         </a>
 
+        {% if not admin_view %}
         <a
             href="{{ url_for('new_analysis') }}"
             class="primary-link"
@@ -795,6 +808,7 @@
                 New Analysis
             {% endif %}
         </a>
+        {% endif %}
 
     </div>
 
